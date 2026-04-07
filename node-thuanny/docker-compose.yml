@@ -1,0 +1,47 @@
+version: '3.7'
+services:
+
+    ping:
+        build:
+            context: ./ping
+            dockerfile: Dockerfile
+
+    calc:
+        build:
+            context: ./calc
+            dockerfile: Dockerfile
+
+    sum:
+        build:
+            context: ./sum
+            dockerfile: Dockerfile
+
+    mult:
+        build:
+            context: ./mult
+            dockerfile: Dockerfile
+    mult2:
+        build:
+            context: ./mult
+            dockerfile: Dockerfile
+    mult3:
+        build:
+            context: ./mult
+            dockerfile: Dockerfile
+
+    sub:
+        build:
+            context: ./sub
+            dockerfile: Dockerfile
+
+    nginx:
+        container_name: nginx
+        build: nginx
+        ports:
+            - 8080:80
+        depends_on:
+           - ping
+           - calc
+           - mult
+           - sum
+           - sub
